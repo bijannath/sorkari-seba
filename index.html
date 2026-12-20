@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সরকারি সেবা গাইড</title>
+<meta name="theme-color" content="#0E5A3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#F3F6F4;--card:#fff;--ink:#17231D;--mute:#5B6B62;--g:#0E5A3A;--line:#D5DED8;--red:#C8352B;--warn:#FFF3D6}
+@media(prefers-color-scheme:dark){:root{--bg:#101713;--card:#18231D;--ink:#E8F0EB;--mute:#9DB0A5;--g:#5FC08F;--line:#2B3A32;--red:#FF7A6E;--warn:#3A3115}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans Bengali","Nirmala UI","Siyam Rupali",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:18px 16px 16px}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;font-size:14px;opacity:.85}
+@media(prefers-color-scheme:dark){header{color:#0B1410}}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.warn{background:var(--warn);border-left:4px solid var(--red);padding:10px 12px;font-size:14px;margin:0 0 16px}
+.svc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--g);padding:14px;margin-bottom:12px;color:inherit;font:inherit;cursor:pointer;border-radius:4px}
+.svc b{display:block;font-size:19px}.svc span{color:var(--mute);font-size:14px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.back{background:none;border:0;color:var(--g);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}
+h2{margin:6px 0 2px;font-size:24px}.sub{color:var(--mute);margin:0 0 12px;font-size:15px}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 4px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--g);border-color:var(--g)}
+ol.st{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.st li{counter-increment:s;position:relative;padding:0 0 14px 42px}
+ol.st li:before{content:counter(s,bengali);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--g);color:var(--card);text-align:center;line-height:30px;font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;border-radius:4px}
+.chk input{width:22px;height:22px;margin-top:4px;accent-color:var(--g);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--mute)}
+.note{background:var(--card);border:1px solid var(--line);padding:10px 12px;margin:10px 0;font-size:15px;border-radius:4px}
+select{font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;margin:0 6px 8px 0;max-width:100%}
+table{width:100%;border-collapse:collapse;background:var(--card);margin:6px 0}
+td,th{padding:10px;border:1px solid var(--line);text-align:left}td:last-child{font-weight:700;text-align:right}
+.link{display:block;text-align:center;background:var(--g);color:var(--card);padding:12px;margin-top:14px;text-decoration:none;font-weight:700;border-radius:4px}
+footer{font-size:13px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header><h1>সরকারি সেবা গাইড</h1><p>ধাপ, ফি ও কাগজের তালিকা এক জায়গায়</p></header>
+<main id="app"></main>
+<script>
+const UPDATED="২০ ডিসেম্বর ২০২৬";
+const S={
+passport:{name:"ই-পাসপোর্ট",desc:"নতুন আবেদন, ফি ও কাগজ",url:"https://www.epassport.gov.bd",urlText:"ই-পাসপোর্ট অফিসিয়াল সাইট",
+steps:["epassport.gov.bd সাইটে অনলাইন আবেদন ফরম পূরণ করুন (পৃষ্ঠা সংখ্যা, মেয়াদ ও ডেলিভারির ধরন বেছে নিন)।","ফি পরিশোধ করুন (ব্যাংক চালান বা অনলাইনে) এবং রসিদ সংরক্ষণ করুন।","আবেদনের সারসংক্ষেপ প্রিন্ট করুন এবং অ্যাপয়েন্টমেন্টের তারিখ নিন।","নির্ধারিত দিনে পাসপোর্ট অফিসে গিয়ে ছবি, আঙুলের ছাপ ও চোখের তথ্য (বায়োমেট্রিক) দিন।","রসিদে দেওয়া তারিখে পাসপোর্ট সংগ্রহ করুন।"],
+papers:["অনলাইন আবেদনের সারসংক্ষেপ (প্রিন্ট)","ফি পরিশোধের রসিদ","জাতীয় পরিচয়পত্র (১৮ বছর বা বেশি বয়সীদের জন্য)","জন্ম নিবন্ধন সনদ (১৮ বছরের নিচে, সাথে বাবা-মায়ের এনআইডি)","পুরোনো পাসপোর্ট (থাকলে)","সরকারি চাকরিজীবীদের জন্য অনাপত্তিপত্র (NOC) বা সরকারি আদেশ (GO)"],
+paperNote:"কাগজের পূর্ণ তালিকা আবেদনের আগে epassport.gov.bd থেকে মিলিয়ে নিন। ব্যক্তিভেদে বাড়তি কাগজ লাগতে পারে।"},
+birth:{name:"জন্মনিবন্ধন",desc:"নতুন আবেদন, সংশোধন ও যাচাই",url:"https://bdris.gov.bd",urlText:"bdris.gov.bd (জন্ম-মৃত্যু নিবন্ধন)",
+steps:["bdris.gov.bd সাইটের জন্ম নিবন্ধন আবেদন পাতায় যান (bdris.gov.bd/br/application)।","ফরমে শিশুর নাম, জন্ম তারিখ, স্থায়ী ও বর্তমান ঠিকানা, বাবা-মায়ের তথ্য সঠিকভাবে লিখুন।","প্রয়োজনীয় কাগজ আপলোড করুন এবং নির্ধারিত ফি (থাকলে) পরিশোধ করুন।","আবেদন জমা দিয়ে নিবন্ধন কার্যালয়ের (ইউনিয়ন পরিষদ বা সিটি কর্পোরেশন) নির্দেশমতো যাচাইয়ে অংশ নিন।","সনদ পেলে everify.bdris.gov.bd সাইটে যাচাই করে দেখুন। নম্বর ইংরেজি অঙ্কে এবং জন্ম তারিখ YYYY-MM-DD রূপে লিখুন।","সংশোধন লাগলে সনদের ১৭ অঙ্কের নম্বর ও জন্ম তারিখ দিয়ে bdris.gov.bd থেকে সংশোধনের আবেদন করুন।"],
+papers:["হাসপাতালের জন্মসনদ বা টিকা কার্ড (থাকলে)","বাবা-মায়ের জাতীয় পরিচয়পত্র বা জন্ম নিবন্ধন","স্থায়ী ঠিকানার প্রমাণ (বাড়ির হোল্ডিং কর বা বিদ্যুৎ বিল)","স্কুলের সনদ (বড়দের ক্ষেত্রে, থাকলে)","সংশোধনের ক্ষেত্রে: বর্তমান সনদের কপি ও সংশোধনের সমর্থনে প্রমাণপত্র"],
+paperNote:"কাগজ ও ফি শিশুর বয়স এবং আবেদনের ধরনের ওপর নির্ভর করে। কোনটা লাগবে তা bdris.gov.bd বা স্থানীয় নিবন্ধকের কাছে নিশ্চিত হোন।",
+feeNote:"জন্মনিবন্ধনের ফি আবেদনের ধরন ও সময়ের ওপর নির্ভর করে। নির্ভুল অঙ্ক আমরা যাচাই করতে পারিনি, তাই আবেদনের সময় bdris.gov.bd পোর্টালে দেখানো ফি-ই চূড়ান্ত ধরুন।"},
+nid:{name:"এনআইডি সংশোধন",desc:"ভোটার তথ্য ও জাতীয় পরিচয়পত্র",url:"https://services.nidw.gov.bd",urlText:"এনআইডি সেবা পোর্টাল (services.nidw.gov.bd)",
+steps:["services.nidw.gov.bd পোর্টালে অ্যাকাউন্ট খুলে প্রবেশ করুন।","কোন তথ্য সংশোধন করবেন (নাম, ঠিকানা, জন্ম তারিখ ইত্যাদি) তা বেছে নিন।","সঠিক তথ্য লিখুন এবং সমর্থনের কাগজ আপলোড করুন।","পোর্টালের উপরের মেনুর ‘ফিস’ থেকে ‘ফি হিসাব করুন’ দিয়ে ফি দেখে নিন এবং পরিশোধ করুন।","আবেদন জমা দিন এবং পোর্টালে অবস্থা দেখুন।","অনুমোদনের পর সংশোধিত এনআইডির কপি পোর্টাল থেকে ডাউনলোড করুন।"],
+papers:["বর্তমান এনআইডি নম্বর","যে তথ্য সংশোধন হবে তার সমর্থনে সনদ (যেমন জন্ম নিবন্ধন, শিক্ষাগত সনদ)","জন্ম তারিখ সংশোধনে: জেএসসি, এসএসসি, এইচএসসি বা সমমান পরীক্ষার সনদ","ঠিকানা সংশোধনে: ঠিকানার প্রমাণপত্র (যেমন হোল্ডিং কর রসিদ বা ইউটিলিটি বিল)","আবেদনের ধরন অনুযায়ী অন্যান্য কাগজ (পোর্টালে দেখানো হয়)"],
+paperNote:"কোন সংশোধনে কোন কাগজ লাগবে তা পোর্টাল আবেদনের সময় দেখায়। ছবি ও স্বাক্ষর পরিবর্তনের নিয়ম আলাদা, পোর্টালে দেখে নিন।",
+feeNote:"এনআইডি সংশোধনের ফি সংশোধনের ধরন ও কার্ড বিতরণের ধরনের ওপর নির্ভর করে। নির্ভুল ফি জানতে পোর্টালের ‘ফি হিসাব করুন’ ব্যবহার করুন।"}
+};
+const PF={"48-5":[4025,6325,8625],"48-10":[5750,8050,10350],"64-5":[6325,8625,12075],"64-10":[8050,10350,13800]};
+const DL=["সাধারণ","এক্সপ্রেস (প্রায় ১০ দিন)","সুপার এক্সপ্রেস (প্রায় ২ দিন)"];
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+const bnf=n=>{const s=n.toLocaleString("en-US");return s.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d])};
+const app=document.getElementById("app");let tab=0;
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function foot(){return `<footer>এটি সরকারি অ্যাপ নয়, কোনো সরকারি প্রতিষ্ঠানের সাথে যুক্তও নয়। সাধারণ তথ্যের জন্য তৈরি। সর্বশেষ হালনাগাদ: ${UPDATED}। ফি ও নিয়ম প্রায়ই বদলায়, তাই আবেদনের আগে অফিসিয়াল সাইটে মিলিয়ে নিন।</footer>`}
+function home(){app.innerHTML=`<p class="warn">ফি ও নিয়ম বদলাতে পারে। আবেদনের আগে অফিসিয়াল সাইট দেখে নিন।</p>`+Object.keys(S).map(k=>`<button class="svc" data-k="${k}"><b>${S[k].name}</b><span>${S[k].desc}</span></button>`).join("")+foot();
+app.querySelectorAll(".svc").forEach(b=>b.onclick=()=>{location.hash=b.dataset.k;tab=0})}
+function feeHtml(k){if(k!=="passport")return `<div class="note">${S[k].feeNote}</div>`;
+return `<p class="sub">নতুন আবেদনের ফি (দেশের ভেতরে, ১৫% ভ্যাটসহ)</p><select id="pg" aria-label="পৃষ্ঠা"><option value="48">৪৮ পৃষ্ঠা</option><option value="64">৬৪ পৃষ্ঠা</option></select><select id="yr" aria-label="মেয়াদ"><option value="5">৫ বছর</option><option value="10" selected>১০ বছর</option></select><table id="ft"></table><div class="note">১৮ বছরের নিচে শুধু ৫ বছর মেয়াদি পাসপোর্ট হয়। হারানো পাসপোর্ট পুনরায় নিতে অতিরিক্ত ১০,০০০ টাকা জরিমানা লাগতে পারে। প্রবাসীদের ফি ডলারে এবং আলাদা, বাংলাদেশ মিশনের সাইটে দেখুন।<br>সূত্র: যুগান্তর, ৯ নভেম্বর ২০২৬। পরিশোধের আগে epassport.gov.bd-তে মিলিয়ে নিন।</div>`}
+function detail(k){const s=S[k];const done=load("c_"+k);
+const t=[`<ol class="st">${s.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`,feeHtml(k),s.papers.map((p,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""}><span>${p}</span></label>`).join("")+`<div class="note">${s.paperNote}</div>`];
+app.innerHTML=`<button class="back" id="bk">← সব সেবা</button><h2>${s.name}</h2><p class="sub">${s.desc}</p><div class="tabs" role="tablist">${["ধাপ","ফি","কাগজ"].map((n,i)=>`<button role="tab" aria-selected="${i==tab}" data-t="${i}">${n}</button>`).join("")}</div>${t[tab]}<a class="link" href="${s.url}" target="_blank" rel="noopener">${s.urlText} খুলুন</a>`+foot();
+document.getElementById("bk").onclick=()=>{location.hash=""};
+app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=+b.dataset.t;detail(k)});
+app.querySelectorAll(".chk input").forEach(c=>c.onchange=()=>{const d=load("c_"+k).filter(x=>x!==+c.dataset.i);if(c.checked)d.push(+c.dataset.i);save("c_"+k,d)});
+const pg=document.getElementById("pg");if(pg){const yr=document.getElementById("yr"),ft=document.getElementById("ft");
+const up=()=>{ft.innerHTML=PF[pg.value+"-"+yr.value].map((v,i)=>`<tr><td>${DL[i]}</td><td>${bnf(v)} টাকা</td></tr>`).join("")};pg.onchange=yr.onchange=up;up()}}
+function route(){const k=location.hash.slice(1);S[k]?detail(k):home();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
